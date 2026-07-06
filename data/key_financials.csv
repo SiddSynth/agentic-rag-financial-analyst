@@ -1,0 +1,7 @@
+company,ticker,fiscal_year,revenue_usd_million,net_income_usd_million,operating_income_usd_million,eps_usd
+Microsoft,MSFT,2022,198270,72738,83383,9.65
+Microsoft,MSFT,2023,211915,72361,88523,9.68
+NVIDIA,NVDA,2023,26974,4368,4224,1.76
+NVIDIA,NVDA,2024,60922,29760,32972,11.93
+Apple,AAPL,2022,394328,99803,119437,6.11
+Apple,AAPL,2023,383285,96995,114301,6.13
