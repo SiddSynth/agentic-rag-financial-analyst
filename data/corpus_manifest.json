@@ -1,0 +1,43 @@
+{
+  "embedding_model": "all-MiniLM-L6-v2",
+  "chunk_size": 1000,
+  "chunk_overlap": 200,
+  "total_chunks": 1238,
+  "embedding_seconds": 62.35,
+  "total_seconds": 72.52,
+  "filings": {
+    "aapl_fy23.html": {
+      "source": "aapl_fy23.html",
+      "company": "Apple",
+      "ticker": "AAPL",
+      "fiscal_year": 2023,
+      "filing_type": "Form 10-K",
+      "period_ended": "2023-09-30",
+      "sec_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019323000106/aapl-20230930.htm",
+      "chunk_count": 283,
+      "file_size_bytes": 1558928
+    },
+    "msft_fy23.html": {
+      "source": "msft_fy23.html",
+      "company": "Microsoft",
+      "ticker": "MSFT",
+      "fiscal_year": 2023,
+      "filing_type": "Form 10-K",
+      "period_ended": "2023-06-30",
+      "sec_url": "https://www.sec.gov/Archives/edgar/data/789019/000095017023035122/msft-20230630.htm",
+      "chunk_count": 469,
+      "file_size_bytes": 9988221
+    },
+    "nvda_fy24.html": {
+      "source": "nvda_fy24.html",
+      "company": "NVIDIA",
+      "ticker": "NVDA",
+      "fiscal_year": 2024,
+      "filing_type": "Form 10-K",
+      "period_ended": "2024-01-28",
+      "sec_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm",
+      "chunk_count": 486,
+      "file_size_bytes": 2085571
+    }
+  }
+}

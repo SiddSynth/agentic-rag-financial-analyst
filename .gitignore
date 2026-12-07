@@ -2,42 +2,26 @@
 __pycache__/
 *.py[cod]
 *$py.class
+.pytest_cache/
 
-# C extensions
-*.so
-
-# Distribution / packaging
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
-share/python-wheels/
-*.egg-info/
-.installed.cfg
-*.egg
-
-# Virtual Environments
+# Virtual Environments & Env files
 venv/
 .venv/
 env/
 .env
+.env.local
 ENV/
-env.bak/
-venv.bak/
 
-# Local databases and downloaded source files
+# Local databases and large generated artifacts
 chroma_db/
 raw_reports/
 .gemini/
 *.log
+
+# Frontend build artifacts & dependencies
+frontend/node_modules/
+frontend/.next/
+frontend/out/
 
 # OS metadata
 .DS_Store
