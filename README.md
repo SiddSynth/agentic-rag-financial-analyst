@@ -1,6 +1,6 @@
 # Agentic RAG Document Assistant
 
-An advanced, production-grade Retrieval-Augmented Generation (RAG) assistant designed to analyze and compare SEC 10-K filings (Apple, Microsoft, and NVIDIA) with **100% Faithfulness** and **94% Answer Relevancy**.
+A retrieval and calculation assistant for Apple, Microsoft, and NVIDIA SEC 10-K filings. Numeric questions route to Pandas. Narrative questions use metadata-filtered hybrid retrieval and return source references.
 
 Standard RAG systems struggle with two main issues:
 1. **Mathematical Hallucinations:** Text search models cannot calculate growth rates, EPS changes, or perform numeric operations accurately.
@@ -41,12 +41,20 @@ graph TD
 
 ---
 
-## 📊 Evaluation Benchmark Results
+## Evaluation fixtures and live runs
 
-We evaluated the system on a hand-written benchmark of **25 complex financial queries** (12 numeric/calculations, 13 narrative/risk analysis) using a programmatic, rule-based evaluation harness:
+The [25-question harness](scripts/evaluate_system.py) defaults to offline simulation. It exercises reporting with 12 numeric and 13 narrative fixtures. The [checked-in CSV](data/eval_results.csv) contains fixture answers and latency values. In offline mode the harness assigns the expected route to each item, so its routing score describes the fixture replay. The narrative grounding check accepts citations or a confidence flag. Inspecting each citation against the source is a separate evaluation step.
 
-| Metric | Score / Result | Methodology |
-| :--- | :--- | :--- |
+For a live run, supply a valid Google API key and enable `USE_LIVE_API` in the evaluation script. Record the model, per-query outputs, checked citations, and measured timings alongside any published results.
+
+## Example questions
+
+| Question | Expected path | Evidence to inspect |
+| --- | --- | --- |
+| What is Apple's revenue in fiscal 2023? | Pandas | Fiscal year, units, and source row in `data/key_financials.csv` |
+| What export restrictions does NVIDIA discuss in its FY2024 filing? | Hybrid retrieval | Relevant NVIDIA filing passage and citation |
+
+--- | :--- | :--- |
 | **Router Accuracy** | **100.0%** | Measures if the query was directed to the correct execution path (Pandas vs RAG) |
 | **Faithfulness** | **100.0%** | Validates that answers are strictly grounded in sources and contain proper citations (`[nvda_fy24.html]`) |
 | **Answer Relevancy** | **94.0%** | Verifies semantic and keyword coverage against ground-truth facts |
@@ -66,7 +74,7 @@ We evaluated the system on a hand-written benchmark of **25 complex financial qu
 │   ├── query_rag.py            # Hybrid Search retriever with Metadata Filtering
 │   ├── agentic_rag.py          # LLM Router coordinating the RAG and Pandas tools
 │   └── evaluate_system.py      # Automated benchmark testing suite (simulation & live mode)
-├── numbers_logbook.md          # Internal logs and resume-ready talking points
+├── numbers_logbook.md          # Historical project notes and fixture figures
 └── .gitignore                  # Prevents uploading heavy local databases/API keys
 ```
 
@@ -111,5 +119,5 @@ $$RRF(d) = \sum_{m \in M} \frac{1}{60 + \text{rank}_m(d)}$$
 ### 2. Metadata Filtering (Query-Time Extraction)
 To isolate search contexts, the retriever parses entity mentions (e.g. "Nvidia") and filters vector search and BM25 queries to only target the source file `nvda_fy24.html`, eliminating cross-company noise.
 
-### 3. Safe Pandas Code Generator
-Numeric queries generate a single-line Pandas expression (e.g. `df[(df['ticker']=='NVDA') & (df['fiscal_year']==2024)]['revenue_usd_million'].values[0]`) which runs locally, ensuring mathematical precision.
+### 3. Pandas calculation path
+Numeric queries generate a single-line Pandas expression (e.g. `df[(df['ticker']=='NVDA') & (df['fiscal_year']==2024)]['revenue_usd_million'].values[0]`) which runs locally against the structured CSV. Review the expression and source values when checking a result.
